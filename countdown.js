@@ -1,6 +1,6 @@
 
 function updateCountdown() {
-    const targetDate = new Date("2025-12-02T19:09:00");
+    const targetDate = new Date("2026-12-02T19:09:00");
     const now = new Date();
     const diff = targetDate - now;
 
@@ -25,3 +25,4 @@ function updateCountdown() {
     `;
 }
 setInterval(updateCountdown, 1000);
+
