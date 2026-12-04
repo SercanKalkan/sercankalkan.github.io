@@ -45,7 +45,7 @@ main {
 }
 
 /* Zamanlayıcı Ana Stil */
-#timer, #countdown {
+#timer, #timer2, #countdown {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -55,11 +55,11 @@ main {
 }
 
 /* Sayaç ile alttaki başlık arası boşluk */
-#timer {
+#timer, #timer2 {
     margin-bottom: 84px;
 }
 
-#timer div, #countdown div {
+#timer div, #timer2 div, #countdown div {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     padding: 15px 20px;
@@ -69,13 +69,13 @@ main {
     transition: transform 0.2s ease-in-out;
 }
 
-#timer div:hover, #countdown div:hover {
+#timer div:hover, #timer2 div:hover, #countdown div:hover {
     transform: scale(1.1);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.2);
 }
 
 /* İç Metin Stili */
-#timer div span, #countdown div span {
+#timer div span, #timer2 div span, #countdown div span {
     display: block;
     font-size: 0.5em;
     font-weight: 400;
@@ -134,11 +134,11 @@ body::before {
         animation: none;
     }
 
-    #timer div, #countdown div {
+    #timer div, #timer2 div, #countdown div {
         transition: none;
     }
 
-    #timer div:hover, #countdown div:hover {
+    #timer div:hover, #timer2 div:hover, #countdown div:hover {
         transform: none;
     }
 }

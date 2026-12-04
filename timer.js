@@ -1,5 +1,7 @@
 // Anniversary moment, fixed to Turkey time (UTC+3) so every visitor sees the same count.
 const START = new Date("2019-12-02T19:09:00+03:00");
+// Second "since" counter (count-up only, no celebration).
+const START2 = new Date("2025-12-06T00:00:00+03:00");
 
 const UNITS = ["Years", "Months", "Days", "Hours", "Minutes", "Seconds"];
 const SECOND = 1000;
@@ -71,10 +73,11 @@ const demo = new URLSearchParams(location.search).has("demo");
 
 const welcome = document.getElementById("welcome");
 const timer = document.getElementById("timer");
+const timer2 = document.getElementById("timer2");
 const celebration = document.getElementById("celebration");
 document.getElementById("year").textContent = new Date().getFullYear();
 
-let sinceNodes, untilNodes, target;
+let sinceNodes, since2Nodes, untilNodes, target;
 let celebrateUntil = 0;
 let tickTimer;
 
@@ -97,6 +100,7 @@ function celebrate(now) {
 function tick() {
     const now = new Date();
     render(sinceNodes, calendarDiff(START, now));
+    render(since2Nodes, calendarDiff(START2, now));
 
     if (now >= target) {
         celebrate(now);
@@ -118,7 +122,9 @@ document.addEventListener("visibilitychange", () => {
 setTimeout(() => {
     welcome.hidden = true;
     timer.hidden = false;
+    timer2.hidden = false;
     sinceNodes = buildTimer(timer);
+    since2Nodes = buildTimer(timer2);
     untilNodes = buildTimer(document.getElementById("countdown"));
     const now = new Date();
     target = demo ? new Date(now.getTime() + 5 * SECOND) : nextAnniversary(now);
